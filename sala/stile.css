@@ -334,3 +334,5 @@ input{font-size:17px;min-height:48px;padding:0 12px;border:0;border-radius:12px;
 #p-entra #bentornato{font-weight:600;color:#fff}
 /* Telefono girato in orizzontale: si tiene solo l'essenziale. */
 @media(max-height:480px) and (orientation:landscape){#s-info{display:none}#striscia{margin-top:12px}#p-serata .testo{max-width:none;width:auto}#p-serata .riga{flex-wrap:nowrap}#s-titolo{font-size:44px}}
+/* Due righe: più piccole, così restano nei margini e non toccano il volto. */
+#p-entra #sfida{font-size:clamp(30px,min(9.6vw,5.4vw + 14px),82px)}

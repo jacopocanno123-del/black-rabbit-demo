@@ -146,11 +146,8 @@ function vai(p, fuoco = true) {
 // Intro viva: il coniglio segue piano il dito o il mouse e le luci dietro prendono, una dopo l'altra, i colori delle serate.
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 {
-  const m = $('scena'); let x = -.9, y = .1, mx = 0, my = 0, visto = -9e9, n = 0;
+  const m = $('scena'); let x = -.9, y = .1, mx = 0, my = 0, visto = -9e9;
   if (!calmo) {
-    // La frase cambia piano finché qualcuno resta a guardare.
-    const frasi = ['Sei in ritardo.', 'Ti ha già visto.', 'Paura del buio?'], h = $('sfida');
-    setInterval(() => { if (st.passo !== 'entra' || document.hidden || document.body.classList.contains('dentro')) return; h.classList.add('via'); setTimeout(() => { h.textContent = frasi[++n % frasi.length]; h.classList.remove('via'); }, 750); }, 6500);
     addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; visto = performance.now(); }, { passive: true });
     const segui = (t) => { if (st.passo === 'entra' && !document.hidden) { const l = t - visto > 2500; x += ((l ? Math.sin(t / 2600) * .75 : mx) - x) * .035; y += ((l ? Math.sin(t / 1900) * .3 : my) - y) * .035; m.style.setProperty('--x', x.toFixed(3)); m.style.setProperty('--y', y.toFixed(3)); } requestAnimationFrame(segui); };
     requestAnimationFrame(segui);
