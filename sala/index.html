@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Black Rabbit, scegli il tuo tavolo</title>
+<meta name="claude:search" content="Prototipo di prenotazione in 3D per il dinner club Black Rabbit. Si entra nella sala, si sceglie la serata con la sua locandina, si tocca un tavolo e la camera mostra la vista da quel posto, poi si compila il biglietto. Menù completo consultabile e, per ogni serata, tre assaggi musicali del genere. Dentro c’è anche il gestionale per lo staff: serate, locandine, colori, tracce, menù, prenotazioni e tavoli, collegato al sito in tempo reale. Sala notturna con led wall, fasci di luce e un colore diverso per ogni serata.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070c09">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="gestionale.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
+</head>
+<body data-step="entra" class="primo">
+<canvas id="sala" aria-hidden="true"></canvas>
+<div id="velo" aria-hidden="true"></div>
+<div id="scena" aria-hidden="true">
+  <i class="alone"></i>
+  <b class="insegna">Black Rabbit</b>
+  <div id="figura"><div class="corpo"><img src="img/completo.webp" alt="" width="660" height="1500" fetchpriority="high"><img class="lume" src="img/completo.webp" alt=""><img class="abito" src="img/completo.webp" alt=""><div class="sguardo"><img src="img/completo.webp" alt=""><i class="occhio sx"></i><i class="occhio dx"></i></div></div></div>
+</div>
+<div id="buio" aria-hidden="true"></div>
+
+<header>
+  <button id="casa" aria-label="Black Rabbit, torna all’ingresso"><i class="testa"><img src="img/logo.png" alt="" width="212" height="400"><img class="occhi" src="img/occhi.png" alt="" width="212" height="400"></i><span>Black<br>Rabbit</span></button>
+  <nav aria-label="Passi della prenotazione">
+    <button data-go="serata">Serata</button>
+    <button data-go="tavolo">Tavolo</button>
+    <button data-go="biglietto">Biglietto</button>
+  </nav>
+  <div class="lato">
+    <button id="stop" hidden aria-label="Ferma la musica"><i class="onde" aria-hidden="true"><b></b><b></b><b></b></i><span>Ferma</span></button>
+    <button data-menu>Menù</button>
+    <a href="tel:+393285579608" id="telefono">328 557 9608</a>
+  </div>
+</header>
+
+<div id="mappa" aria-label="Tavoli della sala"></div>
+
+<main>
+  <section id="p-entra" class="largo">
+    <h1 id="sfida">Sei in ritardo.</h1>
+    <p>Cena, live e DJ set a Sesto Fiorentino.<br>Il coniglio non aspetta.</p>
+    <button class="ok" id="entra">Entra</button>
+    <p id="attesa" hidden>Le prossime serate arrivano presto.</p>
+    <button class="filo" data-menu>Guarda il menù</button>
+    <p id="bentornato" hidden></p>
+    <button id="area">Area staff</button>
+  </section>
+
+  <section id="p-serata" hidden>
+    <div class="testo">
+      <p class="quando" id="s-quando"></p>
+      <h2 id="s-titolo" tabindex="-1"></h2>
+      <p id="s-info"></p>
+      <div id="lettore" hidden>
+        <div class="capo"><h3>La musica della serata</h3><button id="chiudi-musica">Chiudi</button></div>
+        <ol id="brani"></ol>
+        <p class="nota">Assaggi del genere, non brani degli artisti.<span id="s-artista"></span></p>
+      </div>
+      <div class="riga">
+        <button class="ok" id="vai-tavolo">Scegli il tavolo</button>
+        <button class="giu" id="ascolta"><em class="tondo play" aria-hidden="true"></em><span class="invito">Ascolta la serata<span class="spettro" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></span></button>
+        <button class="giu" data-menu id="s-menu"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v7a4 4 0 0 0 8 0V4M11 4v24M22 28V4c3.5 1.5 5 5.5 5 9.5 0 3-1.5 4.5-5 4.5"/></svg>Menù della serata</button>
+      </div>
+    </div>
+    <div id="striscia"><div id="notti" role="group" aria-label="Serate"></div><button id="avanti" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </section>
+
+  <section id="p-tavolo" hidden>
+    <div class="testo">
+      <h2 id="t-titolo" tabindex="-1">Dove vi mettete?</h2>
+      <p id="t-info"></p>
+    </div>
+    <div class="barra">
+      <div class="passo" role="group" aria-label="Quante persone">
+        <button id="meno" aria-label="Una persona in meno">−</button>
+        <output id="quanti"></output>
+        <button id="piu" aria-label="Una persona in più">+</button>
+      </div>
+      <div id="turni" role="group" aria-label="Turno"></div>
+      <p class="nota">Pianta di esempio, da sostituire con quella vera</p>
+    </div>
+  </section>
+
+  <section id="p-vista" hidden>
+    <div class="testo">
+      <p class="quando" id="v-zona"></p>
+      <h2 id="v-titolo" tabindex="-1"></h2>
+      <p id="v-info"></p>
+      <div class="riga">
+        <button class="ok" id="tieni">Prendi questo tavolo</button>
+        <button class="giu" id="altri">Torna alla sala</button>
+      </div>
+    </div>
+    <div class="riga salta">
+      <button id="prima" aria-label="Tavolo libero precedente">←</button>
+      <span>Cambia posto</span>
+      <button id="dopo" aria-label="Tavolo libero successivo">→</button>
+    </div>
+  </section>
+
+  <section id="p-biglietto" hidden>
+    <form id="biglietto" novalidate>
+      <div class="cima">
+        <img id="b-loc" alt="" width="400" height="500">
+        <div>
+          <h2 id="b-titolo" tabindex="-1"></h2>
+          <p id="b-quando"></p>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Tavolo</dt><dd id="b-tavolo"></dd></div>
+        <div><dt>Persone</dt><dd id="b-persone"></dd></div>
+        <div><dt>Ora</dt><dd id="b-ora"></dd></div>
+      </dl>
+      <p id="b-piatti" hidden></p>
+      <label id="b-buono" hidden><input type="checkbox" id="usa-buono" checked><span></span></label>
+      <div class="campi" id="campi">
+        <label>Nome e cognome<input id="nome" autocomplete="name"></label>
+        <label>Telefono<input id="tel" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <p id="errore" role="alert"></p>
+        <button class="ok" type="submit">Conferma la prenotazione</button>
+        <p class="nota" id="minima"></p>
+      </div>
+      <div class="fatto" id="fatto" hidden>
+        <p id="f-testo"></p>
+        <p class="nota" id="f-nota"></p>
+        <button class="ok" type="button" id="ancora">Scegli un’altra serata</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<dialog id="menu" aria-labelledby="m-titolo">
+  <div class="m-lato">
+    <div class="m-capo"><h2 id="m-titolo" tabindex="-1">Menù della serata</h2><p id="m-serata"></p></div>
+    <div id="m-voci" role="group" aria-label="Sezioni del menù"></div>
+    <div class="m-tasti"><button id="m-suono" class="tondo play" aria-label="Ascolta la serata" hidden></button><button id="m-chiudi">Chiudi</button></div>
+  </div>
+  <div class="m-destra">
+    <div id="m-salti" role="group" aria-label="Vai alla portata"></div>
+    <div id="m-carta" tabindex="0" role="region" aria-label="Piatti"></div>
+    <div class="m-piede"><p id="m-conto" aria-live="polite"></p><button class="ok" id="m-tavolo">Scegli il tavolo</button></div>
+  </div>
+</dialog>
+<div id="gestionale" hidden></div>
+<p id="voce" class="solo-voce" aria-live="polite"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

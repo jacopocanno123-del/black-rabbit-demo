@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" data-kit="notte">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Black Rabbit, marchio e contenuti</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header class="cima">
+  <span class="muso"><img src="img/logo.png" alt="Black Rabbit"><img class="occhi" src="img/occhi.png" alt=""></span>
+  <h1>Un marchio che si accende ogni sera.</h1>
+  <p>Tre strade per il marchio, il coniglio come personaggio, il feed e i 7 video. Il logo resta il loro.</p>
+</header>
+<nav id="scelta" aria-label="Scegli la strada">
+  <button data-k="notte" aria-pressed="true">Notte</button><button data-k="muschio" aria-pressed="false">Muschio</button><button data-k="lacca" aria-pressed="false">Lacca</button>
+</nav>
+<main>
+<section id="kit" aria-live="polite">
+  <div class="testa"><h2 id="k-nome"></h2><p id="k-dico"></p></div>
+  <div class="regola" aria-label="Proporzioni dei colori"><div><b>70</b><span id="c1"></span></div><div><b>20</b><span id="c2"></span></div><div><b>10</b><span id="c3"></span></div></div>
+  <div class="pezzi">
+    <figure><div class="tela man"><img class="lg" src="img/logo.png" alt=""><b>Stasera<br>si balla.</b><i>Black Rabbit, Sesto Fiorentino</i></div><figcaption>Manifesto</figcaption></figure>
+    <figure><div class="tela storia"><b>Stasera<br>21:00</b><img class="lg" src="img/logo.png" alt=""><em>Prendi il tavolo</em></div><figcaption>Storia</figcaption></figure>
+    <figure><div class="tela menu"><img class="lg" src="img/logo.png" alt=""><b>Cena<br>Burger<br>Pinse<br>Cocktail<br>Vini</b></div><figcaption>Menù</figcaption></figure>
+    <figure><div class="tela card"><img class="lg" src="img/logo.png" alt=""><b>Hai preso<br>il coniglio.</b><em>10%</em></div><figcaption>Buono sconto</figcaption></figure>
+  </div>
+  <div class="lettere"><p class="grande">Scegli la notte.</p><p>Un solo carattere, Archivo, lo stesso del sito. Largo e pesante nei titoli, normale nei testi. Il logo non si ridisegna: cambiano solo la luce e il fondo che ha dietro.</p></div>
+</section>
+
+<section id="personaggio">
+  <div class="testa"><h2>Il coniglio esce dal logo.</h2><p>Una persona in carne e ossa con la maschera del logo: nero lucido, orecchie lunghe, occhi rossi accesi. Compare nel locale e in città, sempre muto.</p></div>
+  <img class="volto" src="post/f2.jpg" alt="Gli occhi rossi della maschera, in primo piano">
+  <ul class="regole">
+    <li><b>Non parla mai.</b> Fa un gesto, guarda in camera, se ne va. Le parole stanno a schermo.</li>
+    <li><b>Non si toglie la maschera.</b> Nessuno sa chi è: la domanda resta aperta e porta commenti.</li>
+    <li><b>Ha sempre un colore dietro.</b> È quello della serata, come sul sito.</li>
+    <li><b>Lascia un segno.</b> Un biglietto nero, un tavolo pronto, un buono. Chi lo segue finisce al locale.</li>
+  </ul>
+  <h3>Un abito per ogni serata</h3>
+  <div class="vesti"><figure class="orig"><div><img src="img/logo.png" alt="Logo originale Black Rabbit"></div><figcaption><b>Il loro logo</b> Il riferimento.</figcaption></figure><figure><img src="img/smoking.webp" alt="Il coniglio nero: smoking" loading="lazy"><figcaption><b>1. Smoking</b> Per cene e Capodanno.</figcaption></figure><figure><img src="img/completo.webp" alt="Il coniglio nero: completo largo" loading="lazy"><figcaption><b>2. Completo largo</b> Per le serate in pista.</figcaption></figure><figure><img src="img/bomber.webp" alt="Il coniglio nero: bomber e cuffie" loading="lazy"><figcaption><b>3. Bomber e cuffie</b> Per i DJ set.</figcaption></figure><figure><img src="img/cappotto.webp" alt="Il coniglio nero: cappotto lungo" loading="lazy"><figcaption><b>4. Cappotto lungo</b> Per le scene in strada.</figcaption></figure></div>
+</section>
+
+<section id="feed">
+  <div class="testa"><h2>Il feed.</h2><p>Dodici post finiti, con le serate vere. Toccane uno per vederlo grande e leggere la didascalia.</p></div>
+  <div class="telefono"><div class="barra"><img src="img/logo.png" alt=""><b>Black Rabbit</b></div><div class="griglia" id="griglia"></div></div>
+</section>
+
+<section id="video">
+  <div class="testa"><h2>Segui il coniglio.</h2><p>Una serie sola, 7 episodi. Ogni video comincia con il coniglio dove non dovrebbe essere e finisce al locale. Verticali, da 12 a 25 secondi, titolo a schermo.</p></div>
+  <ol id="lista"></ol>
+  <div class="finale"><h3>Come escono</h3><p>Due a settimana, martedì e venerdì, in quest’ordine. Il 7 si rifà ogni settimana con la serata nuova: è quello che tiene viva la serie.</p><p>Per girarli serve una maschera vera, una sola, uguale al logo. Le scene in sala si girano dal vivo col telefono; quelle impossibili, come il muschio che si apre, si generano.</p></div>
+</section>
+</main>
+<dialog id="grande" aria-label="Post"><img id="g-foto" src="post/p1.jpg" alt=""><div><p id="g-testo"></p><button id="g-chiudi">Chiudi</button></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
