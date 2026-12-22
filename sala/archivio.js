@@ -12,7 +12,9 @@ const avvisa = () => { TAVOLI.forEach((t) => { const x = A.locale.tavoli?.[t.id]
 
 // Date e colori.
 const due = (n) => String(n).padStart(2, '0'); export const iso = (d) => `${d.getFullYear()}-${due(d.getMonth() + 1)}-${due(d.getDate())}`;
-export const oggi = () => iso(new Date()), giorno = (s) => { const [a, m, g] = String(s).split('-').map(Number); return new Date(a, m - 1, g, 12); };
+// La demo senza database resta ferma al 22 dicembre 2026: aperta a gennaio mostrerebbe una serata sola.
+const FERMA = '2026-12-22';
+export const oggi = () => { const v = iso(new Date()); return A.stato === 'prova' && v > FERMA ? FERMA : v; }, giorno = (s) => { const [a, m, g] = String(s).split('-').map(Number); return new Date(a, m - 1, g, 12); };
 export const sposta = (s, n) => { const d = giorno(s); d.setDate(d.getDate() + n); return iso(d); };
 const HEX = /^#[0-9a-f]{6}$/i, rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const luma = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };

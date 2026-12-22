@@ -45,3 +45,11 @@ section{padding:clamp(56px,9vw,130px) var(--g) 0;display:grid;gap:40px}
 .v-quadro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v-quadro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent 48%)}.v-quadro strong{z-index:1}
 #grande{border:0;padding:0;margin:auto;background:#0c0c0e;color:#fff;border-radius:26px;max-width:min(980px,94vw);max-height:94dvh;overflow:auto}#grande[open]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#grande::backdrop{background:rgba(0,0,0,.82)}#grande img{width:100%;display:block}#grande div{padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}#g-testo{white-space:pre-line}#g-chiudi{min-height:48px;border-radius:99px;background:var(--a);color:#08080a;font-weight:700}
 @media(max-width:760px){#grande[open]{grid-template-columns:minmax(0,1fr)}#grande div{padding:22px}}
+
+.vai{display:inline-block;padding:13px 26px;border-radius:99px;background:var(--a);color:#08080a;font-weight:700;text-decoration:none}#oltre .finale{margin-bottom:80px}
+.piano .cima{background:linear-gradient(0deg,#050506 6%,rgba(5,5,6,.7) 36%,transparent 78%),url(post/f2.jpg) 50% 30%/cover}
+.strade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.strade>div{padding:clamp(24px,3.4vw,48px);border-radius:28px;display:grid;gap:14px;align-content:start;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.strade>.su{background:var(--b);box-shadow:none}
+.strade>.ia{grid-column:1/-1;grid-template-columns:minmax(0,340px) minmax(0,56ch);gap:clamp(24px,4vw,60px);align-items:center;padding:0 clamp(24px,3.4vw,48px) 0 0;overflow:hidden}.ia img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.ia div{display:grid;gap:14px}
+.consiglio{max-width:62ch;font-size:20px}.consiglio b{color:var(--a)}.piano #video .finale{margin-bottom:0}.piano #serve{padding-bottom:90px}
+@media(max-width:760px){.strade,.strade>.ia{grid-template-columns:minmax(0,1fr)}.strade>.ia{padding:0 0 28px}.ia div{padding:0 24px}.ia img{aspect-ratio:1;object-position:50% 12%}}
+#lista .cambia{margin-top:8px;color:#dcdce2}.cambia b{color:var(--a)}
