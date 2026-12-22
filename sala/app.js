@@ -70,7 +70,7 @@ function voci() {
   // Il cenone compare per primo nella sua serata e sparisce nelle altre.
   const dentro = st.passo !== 'entra', suo = speciale(notte()), ok = notte().carte, mie = dentro ? [...(suo ? [suo] : []), ...A.menu.filter((m) => !ok || ok.includes(m.id))] : [...A.menu, ...NOTTI.map(speciale).filter(Boolean)];
   if (!mie.length) mie.push(...A.menu); $('menu').carte = mie;
-  $('m-voci').replaceChildren(...mie.map((m) => { const b = el('button', '', m.nome); b.dataset.id = m.id; b.onclick = () => apri(m.id); return b; }));
+  $('m-voci').replaceChildren(...mie.map((m) => { const b = el('button', '', m.nome); b.dataset.id = m.id; if (m.festa && !mie[0].festa && m === mie.find((x) => x.festa)) b.className = 'prima-festa'; b.onclick = () => apri(m.id); return b; }));
   const n = notte(); $('m-titolo').textContent = dentro ? 'Menù della serata' : 'Menù'; $('m-serata').textContent = dentro ? `${n.titolo}, ${n.sett.toLowerCase()} ${n.g} ${n.mese}` : ''; return mie[0].id;
 }
 function apri(id) {
@@ -190,7 +190,7 @@ function testi() {
 testi();
 // Gestionale: stessa pagina, si apre sopra il sito con #gestionale.
 async function gestisci(si) {
-  if (si) { staff ||= await import('./gestionale.js?v=3'); staff.apri({ musica, coniglio: () => { gestisci(false); try { location.hash = ''; } catch { } vai('serata'); setTimeout(() => corri(testi), 900); }, chiudi: (id) => { try { if (location.hash) location.hash = ''; } catch { } gestisci(false); if (id && NOTTI.some((n) => n.id === id)) { scegli(id); vai('serata'); setTimeout(() => $('notti').querySelector('[aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' }), 700); } } }); }
+  if (si) { staff ||= await import('./gestionale.js?v=6'); staff.apri({ musica, coniglio: () => { gestisci(false); try { location.hash = ''; } catch { } vai('serata'); setTimeout(() => corri(testi), 900); }, chiudi: (id) => { try { if (location.hash) location.hash = ''; } catch { } gestisci(false); if (id && NOTTI.some((n) => n.id === id)) { scegli(id); vai('serata'); setTimeout(() => $('notti').querySelector('[aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' }), 700); } } }); }
   document.body.classList.toggle('staff', !!si); for (const x of document.querySelectorAll('body>header,body>main,#mappa')) x.inert = !!si; if (!si) { staff?.via(); sala?.sveglia(); }
 }
 $('area').onclick = () => { try { location.hash = 'gestionale'; } catch { } gestisci(true); };

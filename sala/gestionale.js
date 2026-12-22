@@ -26,13 +26,9 @@ let spegni; function avviso(t, male) { stato.textContent = t; stato.classList.to
 async function fai(b, f, ok) { if (b) b.disabled = true; try { await f(); if (ok) avviso(ok); return true; } catch (e) { avviso(e.message, true); return false; } finally { if (b) b.disabled = false; } }
 // Pulsante che chiede conferma al secondo tocco.
 function sicuro(testo, domanda, f) { let t; const b = h('button', { type: 'button', class: 'g-lieve', onclick: () => { if (b.dataset.si) { clearTimeout(t); return f(b); } b.dataset.si = 1; b.textContent = domanda; t = setTimeout(() => { delete b.dataset.si; b.textContent = testo; }, 4000); } }, testo); return b; }
-function dialogo(titolo, ...figli) { const d = h('dialog', { class: 'g-dia', 'aria-label': titolo }, h('div', { class: 'g-capo' }, h('h3', {}, titolo), h('button', { type: 'button', class: 'g-lieve', onclick: () => d.close() }, 'Chiudi')), ...figli); scurisci(d, tono()); d.onclose = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.close(); }; G.append(d); d.showModal(); return d; }
+function dialogo(titolo, ...figli) { const d = h('dialog', { class: 'g-dia', 'aria-label': titolo }, h('div', { class: 'g-capo' }, h('h3', {}, titolo), h('button', { type: 'button', class: 'g-lieve', onclick: () => d.close() }, 'Chiudi')), ...figli); d.onclose = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.close(); }; G.append(d); d.showModal(); return d; }
 // Se ci sono modifiche non salvate si chiede prima di uscire.
 function esci(f) { if (!cambiato()) return f(); const d = dialogo('Hai modifiche non salvate', h('div', { class: 'g-riga' }, h('button', { class: 'g-ok', onclick: async () => { d.close(); if (await salva()) f(); } }, 'Salva e continua'), h('button', { class: 'g-lieve', onclick: () => { d.close(); f(); } }, 'Esci senza salvare'))); }
-const tono = () => vesti(g.serata || A.serate.find((s) => s.id === g.notte) || inOrdine()[0] || { data: '' });
-// Nel gestionale il fondo è sempre nero (70), i pannelli sono grafite con un'ombra della serata (20), l'accento della serata sta solo su azioni e scelte (10).
-const scurisci = (el, v) => vestiColori(el, { fondo: '#08080a', secondo: `color-mix(in srgb, ${v.secondo} 8%, #1b1a1d)`, accento: v.accento });
-const colora = () => scurisci(G, tono());
 const ICONE = { prenotazioni: 'M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8', serate: 'M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z', menu: 'M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 3v18M17 21v-7h-2.5V7c0-2.5 1.2-4 2.5-4z', locale: 'M4 9l1.5-5h13L20 9M5 9v11h14V9M4 9h16M10 20v-6h4v6', apri: 'M9 5l7 7-7 7', su: 'M12 19V5M6 11l6-6 6 6', fatto: 'M5 12.5l4.5 4.5L19 7.5' };
 const icona = (k) => { const t = document.createElement('template'); t.innerHTML = `<svg class="g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[k]}"/></svg>`; return t.content.firstChild; };
 
@@ -68,7 +64,7 @@ function dietro(si) { for (const e of document.body.children) if (e !== G && e.t
 export function via() { G.hidden = true; dietro(false); if (sito.musica.notte?.startsWith('suono:')) sito.musica.ferma(); }
 function vai(v) { g.vista = v; g.serata = g.carta = g.loc = null; g.prima = ''; disegna(); corpo.scrollTop = 0; corpo.querySelector('h2')?.focus({ preventScroll: true }); }
 function disegna() {
-  colora(); for (const b of barra.children) b.toggleAttribute('aria-current', b.dataset.v === g.vista);
+  for (const b of barra.children) b.toggleAttribute('aria-current', b.dataset.v === g.vista);
   corpo.replaceChildren(...[collegato(), ...({ prenotazioni, serate: g.serata ? editor : serate, menu: g.carta ? editorCarta : menu, locale })[g.vista]()].filter(Boolean)); tocca();
 }
 function collegato() {
@@ -113,7 +109,7 @@ async function salva(b) {
 // PRENOTAZIONI
 function striscia() {
   const l = inOrdine().filter((s) => s.data >= oggi() || s.id === g.notte).map(vesti);
-  return h('div', { class: 'g-notti', role: 'group', 'aria-label': 'Serate' }, l.map((x) => { const c = somma(A.prenotazioni.filter((p) => p.serata === x.id && tiene(p))); const b = h('button', { 'aria-pressed': String(x.id === g.notte), onclick: () => { g.notte = x.id; g.ora = null; disegna(); } }, h('b', {}, String(x.g)), h('span', {}, x.titolo, h('br'), `${x.sett.slice(0, 3)} ${x.mese.slice(0, 3)}, ${c} coperti`)); b.style.setProperty('--c', x.accento); return b; }));
+  return h('div', { class: 'g-notti', role: 'group', 'aria-label': 'Serate' }, l.map((x) => { const c = somma(A.prenotazioni.filter((p) => p.serata === x.id && tiene(p))); const b = h('button', { 'aria-pressed': String(x.id === g.notte), onclick: () => { g.notte = x.id; g.ora = null; disegna(); } }, h('b', {}, String(x.g)), h('span', {}, x.titolo, h('br'), `${x.sett.slice(0, 3)} ${x.mese.slice(0, 3)}, ${c} coperti`)); return b; }));
 }
 function prenotazioni() {
   const s = A.serate.find((x) => x.id === g.notte); if (!s) return [h('h2', { tabindex: -1 }, 'Nessuna serata'), h('p', {}, 'Crea la prima serata e le prenotazioni compariranno qui.'), h('button', { class: 'g-ok', onclick: () => vai('serate') }, 'Vai alle serate')];
@@ -199,7 +195,7 @@ function editor() {
     esiste && sezione('Altro', h('div', { class: 'g-riga' }, h('button', { type: 'button', class: 'g-lieve', onclick: () => esci(() => { g.notte = s.id; g.ora = null; vai('prenotazioni'); }) }, 'Vedi le prenotazioni'), h('button', { type: 'button', class: 'g-lieve', onclick: () => esci(() => { const o = cambiato() ? A.serate.find((x) => x.id === s.id) : s, c = { ...copia(o), id: nuovoId(o.titolo), data: sposta(o.data, 7), stato: 'bozza', piena: false }; modifica(c); avviso('Copia pronta per la settimana dopo. Controlla e salva.'); }) }, 'Duplica alla settimana dopo'), sicuro('Elimina serata', 'Tocca ancora per eliminare', async (b) => { const c = A.prenotazioni.filter((p) => p.serata === s.id && tiene(p)).length; if (c) return avviso(c === 1 ? 'C’è una prenotazione: annullala prima di eliminare la serata.' : `Ci sono ${c} prenotazioni: annullale prima di eliminare la serata.`, true); if (await fai(b, () => togli('serate', s.id), 'Serata eliminata.')) vai('serate'); })))), vetrina)];
 }
 function anteprima() {
-  colora(); if (!g.serata || !vetrina) return; const v = vesti(g.serata), i = h('img', { alt: '' }); mostra(i, v); for (const e of [vetrina, corpo.querySelector('.g-regola')]) if (e) vestiColori(e, v);
+  if (!g.serata || !vetrina) return; const v = vesti(g.serata), i = h('img', { alt: '' }); mostra(i, v); for (const e of [vetrina, corpo.querySelector('.g-regola')]) if (e) vestiColori(e, v);
   vetrina.replaceChildren(h('p', { class: 'g-nota' }, 'Come si vede sul sito'), h('div', { class: 'g-scena' }, i, h('span', { class: 'g-quando' }, [v.tipo, v.sett && `${v.sett} ${v.g} ${v.mese}`].filter(Boolean).join('. ')), h('b', {}, v.titolo || 'Nome della serata'), h('p', {}, v.info), h('span', { class: 'g-finto' }, v.piena ? 'Serata al completo' : 'Scegli il tavolo'), h('ol', {}, v.suoni.map((x) => h('li', {}, x.n)))));
 }
 function suoni() { const m = sito?.musica; for (const b of corpo.querySelectorAll('[data-suono]')) { const va = m?.notte === 'suono:' + b.dataset.suono && !m.fermo; b.className = 'tondo ' + (va ? 'pausa' : 'play'); } }
