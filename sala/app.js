@@ -190,7 +190,7 @@ function testi() {
 testi();
 // Gestionale: stessa pagina, si apre sopra il sito con #gestionale.
 async function gestisci(si) {
-  if (si) { staff ||= await import('./gestionale.js?v=6'); staff.apri({ musica, coniglio: () => { gestisci(false); try { location.hash = ''; } catch { } vai('serata'); setTimeout(() => corri(testi), 900); }, chiudi: (id) => { try { if (location.hash) location.hash = ''; } catch { } gestisci(false); if (id && NOTTI.some((n) => n.id === id)) { scegli(id); vai('serata'); setTimeout(() => $('notti').querySelector('[aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' }), 700); } } }); }
+  if (si) { staff ||= await import('./gestionale.js?v=7'); staff.apri({ musica, coniglio: () => { gestisci(false); try { location.hash = ''; } catch { } vai('serata'); setTimeout(() => corri(testi), 900); }, chiudi: (id) => { try { if (location.hash) location.hash = ''; } catch { } gestisci(false); if (id && NOTTI.some((n) => n.id === id)) { scegli(id); vai('serata'); setTimeout(() => $('notti').querySelector('[aria-pressed=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' }), 700); } } }); }
   document.body.classList.toggle('staff', !!si); for (const x of document.querySelectorAll('body>header,body>main,#mappa')) x.inert = !!si; if (!si) { staff?.via(); sala?.sveglia(); }
 }
 $('area').onclick = () => { try { location.hash = 'gestionale'; } catch { } gestisci(true); };

@@ -22,7 +22,7 @@ const luma = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .04045 ? v / 
 export function chiaro(h) { let c = rgb(h); while (luma(c) < .36) c = c.map((v) => v + (255 - v) * .08 + 1).map((v) => Math.min(255, v)); return '#' + c.map((v) => due(Math.round(v).toString(16))).join(''); }
 // Regola 70-20-10 per ogni serata: fondo quasi nero tinto (70), tono profondo della seconda luce (20), accento dalla prima luce (10).
 const scuro = (h, l) => { let c = rgb(h); while (luma(c) > l) c = c.map((v) => v * .94); return '#' + c.map((v) => due(Math.round(v).toString(16))).join(''); };
-export const tavolozza = (luce, luce2) => ({ fondo: scuro(luce, .0042), secondo: scuro(luce2, .035), accento: chiaro(luce) });
+export const tavolozza = (luce, luce2) => ({ fondo: scuro(luce, .0095), secondo: scuro(luce2, .05), accento: chiaro(luce) });
 export function vestiColori(el, n) { el.style.setProperty('--fondo', n.fondo); el.style.setProperty('--b', n.secondo); el.style.setProperty('--a', n.accento); }
 export function immagine(s) { s = String(s || ''); const a = /^asset:([\w-]+)$/.exec(s); return a ? '/_blob/' + a[1] : /^(img\/[\w.-]+|blob:.+)$/.test(s) ? s : ''; }
 export function collegamento(u) { u = String(u || '').trim(); if (!/^https:\/\/[^\s]+$/.test(u)) return null; const h = u.split('/')[2]; return { url: u, nome: /(^|\.)spotify\.com$/.test(h) ? 'Spotify' : /(^|\.)(youtube\.com|youtu\.be)$/.test(h) ? 'YouTube' : 'il link' }; }

@@ -15,9 +15,9 @@ function tela(w, h, disegna) {
 
 export function creaSala(canvas) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.4;
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
-  const scena = new T.Scene(); scena.background = new T.Color(0x08080a); scena.fog = new T.Fog(0x08080a, 26, 52);
+  const scena = new T.Scene(); scena.background = new T.Color(0x161618); scena.fog = new T.Fog(0x161618, 26, 52);
   const cam = new T.PerspectiveCamera(42, 1, .1, 60);
 
   // Pezzi ripetuti: una sola draw call per ogni forma.
@@ -160,7 +160,7 @@ export function creaSala(canvas) {
   for (const l of lotti) { const im = new T.InstancedMesh(l.geo, l.mat, l.m.length); l.m.forEach((m, i) => im.setMatrixAt(i, m)); im.castShadow = !!l.ombra; im.receiveShadow = !!l.ombra; im.frustumCulled = false; scena.add(im); l.im = im; }
 
   // Luci
-  const cielo = new T.HemisphereLight(0xffe9d6, 0x1a1a24, 1); scena.add(cielo);
+  const cielo = new T.HemisphereLight(0xffe9d6, 0x2a2a34, 1.35); scena.add(cielo);
   const faro = new T.SpotLight(0xffd9a8, 120, 16, .62, .6, 1.6); faro.position.set(0, 5.4, .4); faro.target.position.set(0, .9, -5.6); faro.castShadow = true; faro.shadow.mapSize.set(1024, 1024); faro.shadow.bias = -.002; scena.add(faro, faro.target);
   const tinta = new T.PointLight(0xff9a4a, 26, 11, 1.7); tinta.position.set(-3.4, 2.8, -4.4); scena.add(tinta);
   const tinta2 = new T.PointLight(0xff2fa8, 26, 13, 1.6); tinta2.position.set(3.4, 2.8, -4.4); scena.add(tinta2);
