@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070c09">
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="stile.css?v=4">
 <link rel="stylesheet" href="gestionale.css?v=3">
 <script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
 </head>
@@ -16,7 +16,8 @@
 <canvas id="sala" aria-hidden="true"></canvas>
 <div id="velo" aria-hidden="true"></div>
 <div id="scena" aria-hidden="true">
-  <i class="alone"></i>
+  <picture class="parete"><source media="(min-aspect-ratio:1/1)" srcset="img/muschio.webp"><img src="img/muschio-tel.webp" alt=""></picture>
+  <i class="alone"></i><i class="ombra"></i>
   <b class="insegna">Black Rabbit</b>
   <div id="figura"><div class="corpo"><img src="img/completo.webp" alt="" width="660" height="1500" fetchpriority="high"><img class="lume" src="img/completo.webp" alt=""><img class="abito" src="img/completo.webp" alt=""><div class="sguardo"><img src="img/completo.webp" alt=""><i class="occhio sx"></i><i class="occhio dx"></i></div></div></div>
 </div>

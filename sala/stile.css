@@ -47,12 +47,16 @@ main section{position:fixed;z-index:3;left:var(--g);right:var(--g);bottom:clamp(
 .giu:hover{border-color:var(--crema)}
 .nota{font-size:14px;color:var(--spento)}
 
-/* Intro: nero su nero. Si accendono gli occhi, poi una luce sola scopre la maschera dove guardi tu. L'unico colore è il rosso. */
+/* Intro: si accendono gli occhi nel buio, poi la luce scopre la maschera e la parete di muschio dietro, che sfuma nel nero. */
 #scena{position:fixed;inset:0;overflow:hidden;background:#050506;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;--x:0;--y:0;--cx:50%;--h:min(100svh,206vw)}
 [data-step=entra] #scena{opacity:1;visibility:visible;transition:opacity .8s}
 #scena i{position:absolute;display:block}
-/* Un filo di grigio dietro la testa: basta a staccare il profilo dal fondo. */
-.alone{width:120vmax;height:120vmax;left:calc(var(--cx) - 60vmax);top:calc(38svh - 60vmax);background:radial-gradient(circle,#2b2b30 0,#17171a 20%,transparent 46%);transform:translate(calc(var(--x)*-2vw),calc(var(--y)*-1vh));animation:luce 3.4s 1.5s ease-out both}
+/* Il muschio sta fermo dietro, il coniglio si muove appena davanti: da qui la profondità. */
+.parete{position:absolute;inset:-3%;transform:translate(calc(var(--x)*-1vw),calc(var(--y)*-.7vh));animation:luce 3.6s 1.7s ease-out both}
+.parete img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72) saturate(.92)}
+/* Una luce morbida sul muschio dietro la testa, poi la sfumatura nera: chiude i bordi e scende fino al testo. */
+.alone{width:120vmax;height:120vmax;left:calc(var(--cx) - 60vmax);top:calc(38svh - 60vmax);background:radial-gradient(circle,rgba(214,230,170,.2) 0,rgba(214,230,170,.07) 18%,transparent 34%);mix-blend-mode:screen;transform:translate(calc(var(--x)*-2vw),calc(var(--y)*-1vh));animation:luce 3.4s 1.5s ease-out both}
+.ombra{inset:0;background:radial-gradient(ellipse 78vmin 74svh at var(--cx) 34svh,transparent 0,rgba(5,5,6,.3) 48%,rgba(5,5,6,.82) 82%,#050506 112%),linear-gradient(180deg,rgba(5,5,6,.72) 0,transparent 20%,transparent 40%,rgba(5,5,6,.86) 70%,#050506 88%)}
 .insegna{position:absolute;left:0;right:0;top:max(26px,3.4svh);text-align:center;font-weight:800;font-stretch:125%;font-size:17px;letter-spacing:-.02em;color:#f4f0e8;animation:luce 1.6s 3s both;z-index:1}
 #figura{position:absolute;height:var(--h);width:calc(var(--h)*.44);left:calc(var(--cx) - var(--h)*.2264);top:6svh;transform-origin:51.45% 34.2%;transform:translate(calc(var(--x)*.7vw),calc(var(--y)*.4vh));will-change:transform}
 .corpo{position:absolute;inset:0;transform-origin:51.45% 40%;animation:avanza 5.5s .3s cubic-bezier(.16,.7,.2,1) both}
